@@ -35,13 +35,14 @@ footer{margin-top:3rem;padding-top:1rem;border-top:1px solid #ddd;font-size:.9re
 <li>메모 내용, 날짜, 색, 반복 설정, 할 일 목록, 링크</li>
 <li>스티커 배치와 스티커의 축소 이미지</li>
 </ul>
-<p>Google 캘린더나 기기 캘린더에서 앱으로 가져온 일정도 앱의 메모·근무가 되면 공유 대상에 포함됩니다. 서버에는 친구 코드, 초대 정보, 연결 정보, 동기화 처리 기록도 저장됩니다. 서버의 접근 규칙은 연결된 두 사람만 공유 항목을 읽도록 설정되어 있습니다.</p>
+<p><b>Google 기본 캘린더에서 가져온 일정(제목, 설명, 날짜·시간)도 앱의 메모·근무가 되면 연결한 상대방에게 공유됩니다.</b> "함께근무" 캘린더나 기기 캘린더에서 가져온 일정도 같습니다. 상대방에게서 받은 항목은 내 Google 캘린더에 올리지 않습니다. 서버에는 친구 코드, 초대 정보, 연결 정보, 동기화 처리 기록도 저장됩니다. 서버의 접근 규칙은 연결된 두 사람만 공유 항목을 읽도록 설정되어 있습니다.</p>
 
 <h2>4. Google 사용자 데이터</h2>
 <table>
 <tr><th>권한</th><th>사용 내용</th></tr>
 <tr><td><code>drive.appdata</code></td><td>내 Drive의 숨겨진 앱 데이터 폴더에 백업 파일(근무표·메모·스티커 등이 든 앱 데이터베이스)과 캘린더 연동 설정 파일(<code>tw_gcal.json</code>)을 저장하고 읽습니다. 계정 확인을 위해 Drive 사용자의 이메일과 권한 식별자를 조회합니다. 다른 Drive 파일에는 접근하지 않습니다.</td></tr>
-<tr><td><code>calendar.app.created</code></td><td>"함께근무" 캘린더를 만들고, 내 근무와 메모(메모 전체 내용 포함)를 일정으로 올립니다. 그 캘린더에서 추가·수정·삭제한 일정은 앱에 반영합니다. 다른 캘린더는 이 권한으로 접근하지 않습니다.</td></tr>
+<tr><td><code>calendar.app.created</code></td><td>"함께근무" 캘린더를 만들고, 내 근무와 메모(메모 전체 내용 포함)를 일정으로 올립니다. 그 캘린더에서 추가·수정·삭제한 일정은 앱에 반영합니다.</td></tr>
+<tr><td><code>calendar.events</code></td><td>Google 계정의 <b>기본 캘린더</b> 일정을 읽어 앱에 표시합니다. 앱에서 그 일정을 고치면 같은 일정의 바뀐 항목(제목, 설명, 날짜·시간)만 수정합니다. 앱에서 지운 일정은 확인을 받은 뒤에만 Google에서 삭제합니다. Google에서 지운 일정은 앱에서도 지웁니다. 앱에서 새로 만든 근무와 메모는 기본 캘린더에 추가하지 않습니다. 이 권한은 다른 캘린더의 일정에도 접근할 수 있는 범위이지만, 앱은 기본 캘린더와 "함께근무" 캘린더만 사용합니다.</td></tr>
 </table>
 <p>함께근무가 Google API에서 받은 정보를 사용하고 다른 앱으로 전송하는 방식은 제한적 사용(Limited Use) 요건을 포함한 <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API 서비스 사용자 데이터 정책</a>을 준수합니다.</p>
 <p lang="en">TogetherWork's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
@@ -75,7 +76,7 @@ footer{margin-top:3rem;padding-top:1rem;border-top:1px solid #ddd;font-size:.9re
 <li><b>초대</b>: 만든 지 24시간이 지나면 사용할 수 없습니다.</li>
 <li><b>로그아웃</b>: 로그아웃만으로는 서버 계정과 공유 데이터가 삭제되지 않습니다.</li>
 <li><b>Drive 백업</b>: Android 앱은 백업할 때 최근 7개를 남기고 이전 파일을 삭제합니다. 모든 백업과 설정 파일은 Google Drive 설정의 "앱 관리"에서 함께근무의 숨겨진 앱 데이터를 삭제해 지울 수 있습니다.</li>
-<li><b>Google 캘린더</b>: 연동을 꺼도 "함께근무" 캘린더와 일정은 남습니다. Google 캘린더에서 직접 삭제할 수 있습니다.</li>
+<li><b>Google 캘린더</b>: 연동을 꺼도 Google의 일정과 앱으로 가져온 메모·근무는 어느 쪽도 삭제되지 않습니다. 각각 직접 삭제할 수 있습니다. 가져온 메모를 상대방 공유에서 빼려면 앱에서 지우거나 공유를 해제합니다. 연동 중에 앱에서 기본 캘린더 일정을 지우면 Google에서도 삭제할지 묻습니다. "함께근무" 캘린더에 올라간 메모는 앱에서 지우면 그 일정도 삭제됩니다.</li>
 <li><b>Google 접근 권한 철회</b>: <a href="https://myaccount.google.com/permissions">Google 계정 권한 관리</a>에서 할 수 있습니다.</li>
 <li><b>서버 계정 삭제</b>: 앱 안에는 계정 삭제 기능이 없습니다. kinich2537@gmail.com로 요청하면 처리합니다.</li>
 </ul>
